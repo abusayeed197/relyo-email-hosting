@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  body {
+    @apply bg-gray-50 text-dark-900 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-medium py-2.5 px-5 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+  
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-dark-800 font-medium py-2.5 px-5 rounded-xl border border-gray-200 transition-all duration-200;
+  }
+  
+  .btn-ghost {
+    @apply hover:bg-gray-100 text-dark-600 font-medium py-2.5 px-5 rounded-xl transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-card;
+  }
+  
+  .card-hover {
+    @apply card hover:shadow-card-hover transition-shadow duration-300;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none transition-all duration-200 bg-white;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-sidebar-hover transition-all duration-200 cursor-pointer;
+  }
+  
+  .sidebar-item-active {
+    @apply sidebar-item text-white bg-sidebar-hover;
+  }
+  
+  .stat-card {
+    @apply card p-5 flex flex-col;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply badge bg-green-100 text-green-700;
+  }
+  
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-700;
+  }
+  
+  .badge-error {
+    @apply badge bg-red-100 text-red-700;
+  }
+  
+  .badge-info {
+    @apply badge bg-blue-100 text-blue-700;
+  }
+  
+  .table-header {
+    @apply text-left text-sm font-medium text-gray-500 pb-4;
+  }
+  
+  .table-cell {
+    @apply py-4 text-sm text-dark-700;
+  }
+
+  /* Scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+  }
+
+  /* Animation classes */
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+/* Custom checkbox styling */
+input[type="checkbox"] {
+  @apply rounded border-gray-300 text-primary-500 focus:ring-primary-500;
+}
+
+/* Email list styling */
+.email-row {
+  @apply flex items-center gap-4 p-4 hover:bg-gray-50 cursor-pointer border-b border-gray-100 transition-colors duration-150;
+}
+
+.email-row.unread {
+  @apply bg-primary-50/30;
+}
+
+.email-row.unread .email-subject {
+  @apply font-semibold text-dark-900;
+}
+
+/* Calendar styling */
+.calendar-day {
+  @apply w-10 h-10 flex items-center justify-center rounded-full text-sm cursor-pointer hover:bg-primary-100 transition-colors;
+}
+
+.calendar-day.today {
+  @apply bg-primary-500 text-white hover:bg-primary-600;
+}
+
+.calendar-day.selected {
+  @apply bg-primary-100 text-primary-700;
+}
+
+.calendar-day.other-month {
+  @apply text-gray-300;
+}
+
+/* Toast customization */
+.toast-success {
+  @apply bg-green-500 text-white;
+}
+
+.toast-error {
+  @apply bg-red-500 text-white;
+}
+
+/* Priority colors */
+.priority-high {
+  @apply text-red-500;
+}
+
+.priority-medium {
+  @apply text-yellow-500;
+}
+
+.priority-low {
+  @apply text-green-500;
+}
+
+/* Status indicators */
+.status-online {
+  @apply bg-green-500;
+}
+
+.status-idle {
+  @apply bg-yellow-500;
+}
+
+.status-offline {
+  @apply bg-gray-400;
+}
